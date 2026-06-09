@@ -103,4 +103,19 @@ export class LinkedList {
 
     return false;
   }
+
+  findIndex(value) {
+    let index = 0;
+
+    let temp = this.#head;
+
+    while (temp !== null) {
+      if (temp.data === value) return index;
+
+      index++;
+      temp = temp.next;
+    }
+
+    return -1;
+  }
 }

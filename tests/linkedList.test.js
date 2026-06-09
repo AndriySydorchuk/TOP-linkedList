@@ -75,4 +75,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList(1, 2, 4);
     expect(list.contains(3)).toBeFalsy();
   });
+
+  test("findIndex method returns the index of the node containing the given value", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.findIndex(3)).toEqual(2);
+  });
+
+  test("findIndex method returns -1 if the value can't be found in the list", () => {
+    const list = new LinkedList(1, 2, 4);
+    expect(list.findIndex(3)).toEqual(-1);
+  });
 });
