@@ -3,11 +3,11 @@ import { Node } from "./node";
 export class LinkedList {
   #head;
 
-  constructor(value) {
-    if (!value) {
-      this.#head = null;
-    } else {
-      this.#head = new Node(value);
+  constructor(...values) {
+    this.#head = null;
+
+    if (values) {
+      values.forEach((value) => this.append(value));
     }
   }
 
@@ -15,7 +15,7 @@ export class LinkedList {
     if (this.#head === null) {
       this.#head = new Node(data);
     } else {
-      const tmp = this.#head;
+      let tmp = this.#head;
 
       while (tmp.next !== null) {
         tmp = tmp.next;
