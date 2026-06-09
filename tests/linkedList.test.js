@@ -95,4 +95,17 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList();
     expect(list.toString()).toBe("");
   });
+
+  test("isertAt method inserts new nodes with the given values at the given index", () => {
+    const list = new LinkedList(1, 2, 3);
+    expect(list.insertAt(1, 10, 11).toString()).toBe(
+      "(1) -> (10) -> (11) -> (2) -> (3) -> null",
+    );
+  });
+
+  test("isertAt method throws an RangeError for invalid index", () => {
+    const list = new LinkedList(1, 2, 3);
+    expect(() => list.insertAt(-3, 10, 11)).toThrow(RangeError);
+    expect(() => list.insertAt(10, 10, 11)).toThrow(RangeError);
+  });
 });

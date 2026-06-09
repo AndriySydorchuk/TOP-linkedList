@@ -134,4 +134,29 @@ export class LinkedList {
 
     return str;
   }
+
+  insertAt(index, ...values) {
+    if (index < 0 || index >= this.size())
+      throw RangeError("Invalid index input");
+
+    let indexCount = 0;
+
+    let prev = null;
+    let curr = this.#head;
+
+    while (curr.next !== null) {
+      if (indexCount === index) break;
+
+      indexCount++;
+      prev = curr;
+      curr = curr.next;
+    }
+
+    values.forEach((value) => {
+      prev.next = new Node(value, curr);
+      prev = prev.next;
+    });
+
+    return this;
+  }
 }
