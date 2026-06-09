@@ -108,4 +108,19 @@ describe("Testing LinkedList behavior", () => {
     expect(() => list.insertAt(-3, 10, 11)).toThrow(RangeError);
     expect(() => list.insertAt(10, 10, 11)).toThrow(RangeError);
   });
+
+  test("removeAt removes the node at the given index and returns removed element", () => {
+    const list = new LinkedList(1, 2, 3);
+    const initialSize = list.size();
+
+    expect(list.removeAt(1)).toEqual(2);
+    expect(list.size()).toBeLessThan(initialSize);
+  });
+
+  test("removeAt throws an RangeError on invalid index input", () => {
+    const list = new LinkedList(1, 2, 3);
+
+    expect(() => list.removeAt(-3)).toThrow(RangeError);
+    expect(() => list.removeAt(10)).toThrow(RangeError);
+  });
 });

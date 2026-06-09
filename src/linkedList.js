@@ -159,4 +159,27 @@ export class LinkedList {
 
     return this;
   }
+
+  removeAt(index) {
+    if (index < 0 || index >= this.size()) throw RangeError("Invalid index");
+
+    let currIndex = 0;
+
+    let prev = null;
+    let curr = this.#head;
+
+    while (curr !== null) {
+      if (currIndex === index) break;
+
+      prev = curr;
+      curr = curr.next;
+
+      currIndex++;
+    }
+
+    prev.next = curr.next;
+    curr.next = null;
+
+    return curr.data;
+  }
 }
