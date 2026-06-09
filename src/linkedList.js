@@ -11,6 +11,20 @@ export class LinkedList {
     }
   }
 
+  append(data) {
+    if (this.#head === null) {
+      this.#head = new Node(data);
+    } else {
+      const tmp = this.#head;
+
+      while (tmp.next !== null) {
+        tmp = tmp.next;
+      }
+
+      tmp.next = new Node(data);
+    }
+  }
+
   head() {
     if (!this.#head) return undefined;
 

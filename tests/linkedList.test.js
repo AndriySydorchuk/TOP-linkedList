@@ -1,14 +1,19 @@
 import { LinkedList } from "../src/linkedList";
 
 describe("Testing LinkedList behavior", () => {
-  const emptyList = new LinkedList();
-  const list = new LinkedList(1);
+  test("append method adds a new node containing data to the end of the list", () => {
+    const list = new LinkedList();
+    list.append(1);
+    expect(list.head()).toBe(1);
+  });
 
   test("head method returns the data of the first node", () => {
+    const list = new LinkedList(1);
     expect(list.head()).toBeDefined();
   });
 
   test("head method returns undefined for empty list", () => {
-    expect(emptyList.head()).toBeUndefined();
+    const list = new LinkedList();
+    expect(list.head()).toBeUndefined();
   });
 });
