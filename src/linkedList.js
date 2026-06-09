@@ -63,4 +63,19 @@ export class LinkedList {
 
     return temp.data;
   }
+
+  at(index) {
+    let indexCount = 0;
+
+    let temp = this.#head;
+
+    while (temp.next !== null) {
+      if (indexCount === index) return temp.data;
+
+      indexCount++;
+      temp = temp.next;
+    }
+
+    return undefined;
+  }
 }

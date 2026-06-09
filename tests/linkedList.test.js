@@ -42,4 +42,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList();
     expect(list.tail()).toBeUndefined();
   });
+
+  test("at(index) method returns the of the node at the given index", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.at(2)).toEqual(3);
+  });
+
+  test("at(index) method returns undefined if no node was found at the given index", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.at(10)).toBeUndefined();
+  });
 });
