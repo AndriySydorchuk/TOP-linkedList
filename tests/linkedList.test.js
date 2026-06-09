@@ -32,4 +32,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList();
     expect(list.size()).toEqual(0);
   });
+
+  test("tail method returns the value of the final node", () => {
+    const list = new LinkedList(1, 2, 3);
+    expect(list.tail()).toEqual(3);
+  });
+
+  test("tail method returns undefined for an empty list", () => {
+    const list = new LinkedList();
+    expect(list.tail()).toBeUndefined();
+  });
 });
