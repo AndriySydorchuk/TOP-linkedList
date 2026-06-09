@@ -6,9 +6,7 @@ export class LinkedList {
   constructor(...values) {
     this.#head = null;
 
-    if (values) {
-      values.forEach((value) => this.append(value));
-    }
+    values.forEach((value) => this.append(value));
   }
 
   append(data) {
