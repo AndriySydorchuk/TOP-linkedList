@@ -29,6 +29,23 @@ export class LinkedList {
     this.#head = new Node(data, this.#head);
   }
 
+  size() {
+    if (this.#head === null) {
+      return 0;
+    }
+
+    let size = 1;
+
+    let temp = this.#head;
+
+    while (temp.next !== null) {
+      size += 1;
+      temp = temp.next;
+    }
+
+    return size;
+  }
+
   head() {
     if (!this.#head) return undefined;
 

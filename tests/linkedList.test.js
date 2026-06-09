@@ -22,4 +22,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList();
     expect(list.head()).toBeUndefined();
   });
+
+  test("size method returns the total number of nodes for the list", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.size()).toEqual(4);
+  });
+
+  test("size method returns zero for an empty list", () => {
+    const list = new LinkedList();
+    expect(list.size()).toEqual(0);
+  });
 });
