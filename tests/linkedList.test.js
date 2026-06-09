@@ -7,6 +7,12 @@ describe("Testing LinkedList behavior", () => {
     expect(list.head()).toBe(1);
   });
 
+  test("prepend method adds a new node containing data to the start of the list", () => {
+    const list = new LinkedList(2);
+    list.prepend(1);
+    expect(list.head()).toBe(1);
+  });
+
   test("head method returns the data of the first node", () => {
     const list = new LinkedList(1);
     expect(list.head()).toBeDefined();

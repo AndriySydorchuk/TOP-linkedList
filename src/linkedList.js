@@ -25,6 +25,10 @@ export class LinkedList {
     }
   }
 
+  prepend(data) {
+    this.#head = new Node(data, this.#head);
+  }
+
   head() {
     if (!this.#head) return undefined;
 
