@@ -65,11 +65,13 @@ export class LinkedList {
   }
 
   at(index) {
+    if (this.#head === null) return undefined;
+
     let indexCount = 0;
 
     let temp = this.#head;
 
-    while (temp.next !== null) {
+    while (temp !== null) {
       if (indexCount === index) return temp.data;
 
       indexCount++;

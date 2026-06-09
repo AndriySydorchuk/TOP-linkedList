@@ -53,6 +53,14 @@ describe("Testing LinkedList behavior", () => {
     expect(list.at(10)).toBeUndefined();
   });
 
+  test("at(index) method returns the of the node at the given index for anonymous instance", () => {
+    expect(new LinkedList(1, 2, 3).at(2)).toBe(3);
+  });
+
+  test("at(index) method returns undefined if no node was found at the given index for anonymous instance", () => {
+    expect(new LinkedList().at(0)).toBeUndefined();
+  });
+
   test("pop method removes the head node from the list and returns it's value", () => {
     const list = new LinkedList(1, 2, 3);
     const initialListSize = list.size();
