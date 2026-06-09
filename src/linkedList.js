@@ -188,6 +188,11 @@ export class LinkedList {
       currIndex++;
     }
 
+    if (prev === null) {
+      this.pop();
+      return curr.data;
+    }
+
     prev.next = curr.next;
     curr.next = null;
 

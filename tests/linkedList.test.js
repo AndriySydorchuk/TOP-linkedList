@@ -137,6 +137,14 @@ describe("Testing LinkedList behavior", () => {
     expect(list.size()).toBeLessThan(initialSize);
   });
 
+  test("removeAt removes the node at zero index and returns removed element", () => {
+    const list = new LinkedList(1, 2, 3);
+    const initialSize = list.size();
+
+    expect(list.removeAt(0)).toEqual(1);
+    expect(list.size()).toBeLessThan(initialSize);
+  });
+
   test("removeAt throws an RangeError on invalid index input", () => {
     const list = new LinkedList(1, 2, 3);
 
