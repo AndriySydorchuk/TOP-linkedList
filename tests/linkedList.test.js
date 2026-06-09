@@ -52,4 +52,17 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList(1, 2, 3, 4);
     expect(list.at(10)).toBeUndefined();
   });
+
+  test("pop method removes the head node from the list and returns it's value", () => {
+    const list = new LinkedList(1, 2, 3);
+    const initialListSize = list.size();
+
+    expect(list.pop()).toEqual(1);
+    expect(list.size()).toBeLessThan(initialListSize);
+  });
+
+  test("pop method returns undefined for an empty list", () => {
+    const list = new LinkedList();
+    expect(list.pop()).toBeUndefined();
+  });
 });

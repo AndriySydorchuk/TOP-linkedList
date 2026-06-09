@@ -78,4 +78,17 @@ export class LinkedList {
 
     return undefined;
   }
+
+  pop() {
+    if (this.#head === null) return undefined;
+
+    const headData = this.#head.data;
+
+    const temp = this.#head;
+
+    this.#head = this.#head.next;
+    temp.next = null;
+
+    return headData;
+  }
 }
