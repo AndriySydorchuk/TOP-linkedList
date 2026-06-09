@@ -116,6 +116,13 @@ describe("Testing LinkedList behavior", () => {
     );
   });
 
+  test("isertAt method inserts new nodes with the given values at the last index", () => {
+    const list = new LinkedList(1, 2, 3);
+    expect(list.insertAt(3, 10, 11).toString()).toBe(
+      "(1) -> (2) -> (3) -> (10) -> (11) -> null",
+    );
+  });
+
   test("isertAt method inserts new nodes with the given values at zero index", () => {
     const list = new LinkedList(1, 2, 3);
     expect(list.insertAt(0, 10, 11).toString()).toBe(

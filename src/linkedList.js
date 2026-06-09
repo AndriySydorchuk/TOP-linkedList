@@ -138,7 +138,7 @@ export class LinkedList {
   }
 
   insertAt(index, ...values) {
-    if (index < 0 || index >= this.size())
+    if (index < 0 || index > this.size())
       throw RangeError("Invalid index input");
 
     let indexCount = 0;
@@ -146,7 +146,7 @@ export class LinkedList {
     let prev = null;
     let curr = this.#head;
 
-    while (curr.next !== null) {
+    while (curr !== null) {
       if (indexCount === index) break;
 
       indexCount++;
