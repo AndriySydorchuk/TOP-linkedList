@@ -103,7 +103,7 @@ describe("Testing LinkedList behavior", () => {
     );
   });
 
-  test("isertAt method throws an RangeError for invalid index", () => {
+  test("insertAt method throws an RangeError for invalid index", () => {
     const list = new LinkedList(1, 2, 3);
     expect(() => list.insertAt(-3, 10, 11)).toThrow(RangeError);
     expect(() => list.insertAt(10, 10, 11)).toThrow(RangeError);
