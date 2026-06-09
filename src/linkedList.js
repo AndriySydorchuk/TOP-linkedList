@@ -192,8 +192,7 @@ export class LinkedList {
     }
 
     if (prev === null) {
-      this.pop();
-      return curr.data;
+      return this.pop();
     }
 
     prev.next = curr.next;
