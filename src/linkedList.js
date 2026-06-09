@@ -154,7 +154,16 @@ export class LinkedList {
       curr = curr.next;
     }
 
+    if (prev === null) {
+      values = values.reverse();
+    }
+
     values.forEach((value) => {
+      if (prev === null) {
+        this.prepend(value);
+        return;
+      }
+
       prev.next = new Node(value, curr);
       prev = prev.next;
     });
