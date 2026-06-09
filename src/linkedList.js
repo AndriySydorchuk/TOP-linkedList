@@ -23,10 +23,13 @@ export class LinkedList {
 
       tmp.next = new Node(data);
     }
+
+    return this;
   }
 
   prepend(data) {
     this.#head = new Node(data, this.#head);
+    return this;
   }
 
   size() {
