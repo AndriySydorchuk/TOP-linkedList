@@ -158,7 +158,7 @@ export class LinkedList {
     }
 
     if (prev === null) {
-      values = values.reverse();
+      values = values.toReversed();
     }
 
     values.forEach((value) => {
