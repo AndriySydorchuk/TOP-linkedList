@@ -95,7 +95,7 @@ export class LinkedList {
   contains(value) {
     let temp = this.#head;
 
-    while (temp.next !== null) {
+    while (temp !== null) {
       if (temp.data === value) return true;
 
       temp = temp.next;

@@ -71,6 +71,11 @@ describe("Testing LinkedList behavior", () => {
     expect(list.contains(3)).toBeTruthy();
   });
 
+  test("contains method returns true for the last element in the list", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.contains(4)).toBeTruthy();
+  });
+
   test("contains method returns false if the given value isn't in the list", () => {
     const list = new LinkedList(1, 2, 4);
     expect(list.contains(3)).toBeFalsy();
