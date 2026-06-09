@@ -1,6 +1,16 @@
 import { LinkedList } from "../src/linkedList";
 
 describe("Testing LinkedList behavior", () => {
+  test("head method returns the data of the first node", () => {
+    const list = new LinkedList(1);
+    expect(list.head()).toBeDefined();
+  });
+
+  test("head method returns undefined for empty list", () => {
+    const list = new LinkedList();
+    expect(list.head()).toBeUndefined();
+  });
+
   test("append method adds a new node containing data to the end of the list", () => {
     const list = new LinkedList();
     list.append(1);
@@ -11,16 +21,6 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList(2);
     list.prepend(1);
     expect(list.head()).toBe(1);
-  });
-
-  test("head method returns the data of the first node", () => {
-    const list = new LinkedList(1);
-    expect(list.head()).toBeDefined();
-  });
-
-  test("head method returns undefined for empty list", () => {
-    const list = new LinkedList();
-    expect(list.head()).toBeUndefined();
   });
 
   test("size method returns the total number of nodes for the list", () => {
