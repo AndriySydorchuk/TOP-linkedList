@@ -2,7 +2,7 @@ export class Node {
   #data;
   #next;
 
-  constructor(data, next) {
+  constructor(data = null, next = null) {
     this.#data = data;
     this.#next = next;
   }
