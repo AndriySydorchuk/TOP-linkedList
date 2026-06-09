@@ -91,4 +91,16 @@ export class LinkedList {
 
     return headData;
   }
+
+  contains(value) {
+    let temp = this.#head;
+
+    while (temp.next !== null) {
+      if (temp.data === value) return true;
+
+      temp = temp.next;
+    }
+
+    return false;
+  }
 }

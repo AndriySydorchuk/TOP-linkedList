@@ -65,4 +65,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList();
     expect(list.pop()).toBeUndefined();
   });
+
+  test("contains method returns true if the given value is in the list", () => {
+    const list = new LinkedList(1, 2, 3, 4);
+    expect(list.contains(3)).toBeTruthy();
+  });
+
+  test("contains method returns false if the given value isn't in the list", () => {
+    const list = new LinkedList(1, 2, 4);
+    expect(list.contains(3)).toBeFalsy();
+  });
 });
