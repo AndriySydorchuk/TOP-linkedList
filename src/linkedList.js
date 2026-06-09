@@ -118,4 +118,20 @@ export class LinkedList {
 
     return -1;
   }
+
+  toString() {
+    if (this.#head === null) return "";
+
+    let str = "";
+
+    let temp = this.#head;
+
+    while (temp !== null) {
+      str += `(${temp.data}) -> `;
+      temp = temp.next;
+    }
+    str += temp;
+
+    return str;
+  }
 }

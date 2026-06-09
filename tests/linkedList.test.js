@@ -85,4 +85,14 @@ describe("Testing LinkedList behavior", () => {
     const list = new LinkedList(1, 2, 4);
     expect(list.findIndex(3)).toEqual(-1);
   });
+
+  test("toString returns list as string", () => {
+    const list = new LinkedList(1, 2, 3);
+    expect(list.toString()).toBe("(1) -> (2) -> (3) -> null");
+  });
+
+  test("toString returns an empty string for empty list", () => {
+    const list = new LinkedList();
+    expect(list.toString()).toBe("");
+  });
 });
